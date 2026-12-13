@@ -94,6 +94,18 @@ docker run --rm -it ghcr.io/anyvm-org/anyvm --os freebsd -- uname -a
 ## 📖 More Information
 For a full list of supported operating systems and advanced options, please visit the [AnyVM Main Repository](https://github.com/anyvm-org/anyvm).
 
+## Publishing to Docker Hub
+
+GHCR publishing works without Docker Hub configuration. To also publish to
+Docker Hub, create a public repository and a personal access token with
+**Repo Read & Write** permissions. In GitHub Actions repository settings, add
+the `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` secrets, then set the
+`DOCKERHUB_IMAGE` repository variable to the full image name, such as
+`blackoutsecure/anyvm`. The username must be the token owner's Docker ID.
+Branch and release tags match GHCR; `latest` is added on published releases.
+The token can access all repositories the account can manage, so use a
+dedicated account and rotate the token regularly.
+
 <div align="center">
   <br />
   <sub>Built with ❤️ by the AnyVM Team</sub>

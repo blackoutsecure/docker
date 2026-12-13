@@ -13,6 +13,7 @@ permissions:
 env:
   # Override GHCR image name via repo variable GHCR_IMAGE_NAME; defaults to repo name.
   GHCR_IMAGE: ghcr.io/${{ github.repository_owner }}/anyvm
+  DOCKERHUB_IMAGE: ${{ vars.DOCKERHUB_IMAGE }}
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -41,6 +42,7 @@ jobs:
         with:
           images: |
             ${{ env.GHCR_IMAGE }}
+            ${{ env.DOCKERHUB_IMAGE }}
           # `tags` is a YAML block scalar, so a '#' here is CONTENT, not a
           # YAML comment -- metadata-action parses it. Since v6 only a
           # FULL-LINE '#' is treated as a comment; a trailing one is kept as
@@ -62,6 +64,13 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Login to Docker Hub
+        if: ${{ vars.DOCKERHUB_IMAGE != '' }}
+        uses: docker/login-action@v4
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Build and push
         uses: docker/build-push-action@v7
